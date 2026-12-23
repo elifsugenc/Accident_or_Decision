@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaza mı, karar mı?</title>
+  <meta name="description" content="Fourteen mining disasters in Turkey, 1983 to 2026: what the worker, the management and the expert said.">
+  <meta property="og:title" content="Accident or Decision?">
+  <meta property="og:description" content="Fourteen mining disasters in Turkey, three voices, twelve topics.">
+  <meta property="og:image" content="https://elifsugenc.github.io/Accident_or_Decision/preview.png">
+  <!-- Brother 1816 yüklü olmayan bilgisayarlarda sitemdeki yazı tipi çıksın -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans&display=swap">
+  <link rel="stylesheet" href="katman.css">
+</head>
+<body>
+
+  <!-- Üç boyutlu sahne. İçini katman.js dolduruyor. -->
+  <canvas id="sahne"></canvas>
+  <!-- Sahnenin üstünde duran adlar -->
+  <div id="etiketler"></div>
+  <!-- Bir sözün üstüne gelince çıkanlar -->
+  <i id="halka" hidden></i>
+  <div id="ipucu" hidden></div>
+
+  <header>
+    <h1 id="baslik"></h1>
+    <p id="altbaslik"></p>
+  </header>
+
+  <div class="diller">
+    <button data-dil="tr" aria-label="Türkçe">TR</button>
+    <button data-dil="en" aria-label="English">EN</button>
+  </div>
+
+
+  <!-- Baktığım yönün ne anlattığı -->
+  <p id="aciklama"></p>
+
+  <button id="geri" hidden></button>
+  <main id="yazi" aria-live="polite"></main>
+  <!-- Bakış düğmeleri -->
+  <nav id="bakis"></nav>
+  <footer id="dipnot"></footer>
+
+  <!-- three.js: hazır 3B kütüphanesi, ona dokunmuyorum. İnternet gerekmesin diye klasörde duruyor. -->
+  <script src="three.min.js"></script>
+  <script src="OrbitControls.js"></script>
+  <script src="veri.js"></script>
+  <script src="katman.js"></script>
+</body>
+</html>

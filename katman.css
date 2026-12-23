@@ -1,0 +1,123 @@
+/* Kaza mı, karar mı? Görünüş burada. */
+:root { --zemin: #1E2120; --yazi: #E9EAE7; --gri: #A9ABA6; --cizgi: #4A4E4A; --tugla: #BA4E32; }
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  height: 100vh; overflow: hidden; background: var(--zemin); color: var(--yazi);
+  font-family: 'Brother 1816 Printed', 'Brother1816Printed-Regular', 'Brother 1816', 'DM Sans', 'Century Gothic', 'Questrial', sans-serif;
+  font-size: 16px; line-height: 1.42;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+a { color: var(--gri); font-size: 12px; text-underline-offset: 3px; margin-right: 7px; }
+
+/* Sahne bütün ekranı kaplıyor, yazılar üstünde duruyor. */
+#sahne { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#etiketler { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ad { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; line-height: 1.15; text-align: center; pointer-events: auto; text-shadow: 0 0 3px var(--zemin), 0 0 3px var(--zemin), 0 0 5px var(--zemin); }
+.ad small { display: block; font-size: 12px; color: var(--gri); }
+.ad.sonuk { opacity: .4; }
+.ad.secili { color: #fff; font-size: 18px; }
+/* Addan kuyunun ağzına inen ince çizgi */
+.ip { position: absolute; left: 0; top: 0; width: 1px; background: #8A8D87; opacity: .6; }
+.kat { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 0; white-space: nowrap; pointer-events: auto; }
+.kat.sonuk { opacity: .35; }
+
+header { position: absolute; left: 32px; top: 20px; pointer-events: none; }
+h1 { font-size: 24px; font-weight: 400; }
+header p { color: var(--gri); font-size: 14px; max-width: 300px; }
+.diller { position: absolute; right: 32px; top: 22px; display: flex; gap: 12px; font-size: 14px; z-index: 2; }
+/* Bakış düğmeleri: küp, soru, yön */
+#bakis { position: absolute; left: 32px; bottom: 36px; display: flex; gap: 12px; font-size: 15px; }
+#bakis svg { width: 30px; height: 30px; flex: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+#bakis small { display: block; font-size: 12px; color: var(--gri); }
+.diller button { padding: 6px 2px; color: var(--gri); border-bottom: 2px solid transparent; }
+.diller button[aria-pressed="true"] { color: var(--yazi); border-color: var(--tugla); }
+#bakis button { display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; line-height: 1.2; color: var(--gri); border: 1px solid var(--cizgi); }
+#bakis button:hover { color: var(--yazi); border-color: var(--gri); }
+#bakis button[aria-pressed="true"] { color: var(--yazi); border-color: var(--tugla); }
+
+/* Bir sözün üstüne gelince. Zemin tam opak değil (.98), opak olunca tarayıcı arkadaki çizimin köşesini siliyordu. */
+#halka { position: absolute; left: 0; top: 0; width: 26px; height: 26px; border: 1.5px solid #fff; border-radius: 50%; pointer-events: none; }
+#ipucu { position: absolute; left: 0; top: 0; width: max-content; max-width: 330px; padding: 12px 14px; background: rgba(244, 244, 241, .98); color: #282C2B; font-size: 14px; pointer-events: none; z-index: 4; }
+#ipucu h3 { font-weight: 400; font-size: 13px; background: rgba(30, 33, 32, .98); color: #fff; margin: -12px -14px 10px; padding: 7px 14px; border: 1px solid #F4F4F1; }
+#ipucu p + p { margin-top: 8px; }
+#ipucu b { display: block; font-weight: 400; font-size: 12px; color: #6B6E69; }
+#ipucu .karsi { border-left: 3px solid var(--tugla); padding-left: 10px; }
+#ipucu .karsi b { color: var(--tugla); }
+#ipucu .yok { color: #6B6E69; }
+
+footer { position: absolute; left: 32px; right: 32px; bottom: 14px; font-size: 12px; color: var(--gri); pointer-events: none; }
+
+/* Yaklaşınca noktalar yazıların altından geçsin: altta bir şerit, başlıkta zemin. */
+body::after { content: ""; position: absolute; left: 0; right: 400px; bottom: 0; height: 138px; background: rgba(30, 33, 32, .98); z-index: 1; }
+#aciklama, #bakis, footer, header, #yazi { z-index: 2; }
+header { background: rgba(30, 33, 32, .98); padding: 0 14px 8px 0; }
+
+/* Baktığım yönün ne anlattığı */
+#aciklama { position: absolute; left: 32px; bottom: 100px; font-size: 18px; max-width: calc(100% - 464px); pointer-events: none; }
+
+.ad[data-tur="facia"] { font-size: 13px; }
+.ad[data-tur="facia"].secili { font-size: 17px; }
+
+/* Sağ sütun, hiçbir şey açık değilken */
+#yazi .dokun { font-size: 22px; line-height: 1.35; color: var(--yazi); margin: 4px 0 8px; }
+#yazi .dokun-alt { font-size: 15px; margin: 0 0 12px; }
+#yazi .anahtar { margin-top: 26px; }
+.anahtar { list-style: none; padding: 0; display: grid; gap: 14px; font-size: 15px; }
+.anahtar li { display: flex; align-items: center; gap: 14px; }
+.anahtar svg { width: 44px; flex: none; }
+
+/* Sayılar: üst üste binen sözlerin kaç tane olduğu */
+.sayi { position: absolute; left: 0; top: 0; font-size: 15px; pointer-events: none; }
+.sayi.sifir { color: #6B6E69; }
+[hidden] { display: none !important; }
+
+/* Sağdaki yazılar */
+/* Geri düğmesi. Yazıyı kaydırsam da yerinde kalıyor. */
+#geri { position: absolute; left: calc(100% - 376px); top: 16px; z-index: 3; padding: 7px 16px; font-size: 15px; border: 1px solid var(--gri); }
+#geri:hover { border-color: var(--yazi); }
+
+#yazi { position: absolute; right: 0; top: 64px; bottom: 0; width: 400px; padding: 10px 28px 28px 24px; background: var(--zemin); border-left: 1px solid var(--cizgi); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--cizgi) transparent; }
+#yazi:empty { display: none; }
+#yazi h2 { font-size: 34px; line-height: 1.1; font-weight: 400; overflow-wrap: anywhere; }
+#yazi > p { color: var(--gri); font-size: 14px; margin: 6px 0; }
+#yazi > p b { font-weight: 400; color: var(--yazi); }
+.satir { border-top: 1px solid var(--cizgi); }
+.satir > button[data-satir] { display: block; width: 100%; padding: 10px 0; }
+.satir-ust { display: flex; align-items: center; gap: 10px; }
+.satir-ust b { font-weight: 400; font-size: 20px; line-height: 1; width: 18px; text-align: center; color: var(--gri); }
+.satir-ust b { margin-left: auto; }
+.satir-ust .isaret + b { margin-left: 0; }
+.satir button small { display: block; margin-top: 3px; font-size: 13px; color: var(--gri); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.satir > button[data-satir]:hover { background: #2A2E2C; }
+.satir > button[data-satir]:hover b { color: var(--yazi); }
+.renk { width: 13px; height: 13px; border: 1px solid var(--gri); flex: none; }
+.isaret { margin-left: auto; font-size: 12px; color: #E08A72; }
+
+.satir > .hepsi { padding: 4px 0 14px; font-size: 14px; color: var(--gri); text-decoration: underline; text-underline-offset: 4px; }
+
+/* İşçi, yönetim, bilirkişi alt alta */
+.ses { padding: 8px 12px; margin-bottom: 6px; border-left: 2px solid var(--cizgi); font-size: 15px; }
+.ses span { display: block; font-size: 12px; color: var(--gri); }
+.ses q { display: block; font-style: italic; quotes: '“' '”'; }
+.ses.uyusmuyor { background: var(--tugla); border-color: var(--tugla); }
+.ses.uyusmuyor span, .ses.uyusmuyor a { color: #fff; }
+
+/* Telefon: çizim üstte, yazı altta */
+@media (max-width: 820px) {
+  body::after { display: none; }
+  body { height: auto; overflow: auto; }
+  #sahne, #etiketler { position: absolute; inset: auto; top: 0; left: 0; width: 100%; height: 70vh; }
+  #yazi { margin-top: 0; }
+    #yazi { position: static; width: auto; border: 0; padding: 0 16px 24px; overflow: visible; }
+  body { display: flex; flex-direction: column; }
+    #yazi { order: 2; }
+  footer { order: 3; }
+  header { left: 16px; top: 12px; right: 90px; }
+  header p { display: none; }
+  .diller { right: 16px; top: 12px; }
+    #geri { position: fixed; left: auto; right: 16px; top: auto; bottom: 16px; background: var(--zemin); }
+  #aciklama { position: static; order: 1; max-width: none; padding: 71vh 16px 0; font-size: 15px; }
+    #bakis { position: static; order: 1; padding: 6px 16px 12px; flex-wrap: wrap; }
+  footer { position: static; padding: 0 16px 16px; }
+}
